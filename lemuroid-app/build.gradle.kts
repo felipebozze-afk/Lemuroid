@@ -12,7 +12,7 @@ android {
     defaultConfig {
         versionCode = 252
         versionName = "1.17.0" // Always remember to update Cores Tag!
-        applicationId = "com.swordfish.lemuroid"
+        applicationId = "com.freddysgames.emulador"
     }
     flavorDimensions += listOf("opensource", "cores")
 
@@ -84,10 +84,21 @@ android {
         }
 
         maybeCreate("release").apply {
-            storeFile = file("$rootDir/release.jks")
-            keyAlias = "lemuroid"
-            storePassword = "lemuroid"
-            keyPassword = "lemuroid"
+            // Freddy's Games: sign with YOUR key. Set FG_KEYSTORE, FG_KEYSTORE_PASSWORD, FG_KEY_ALIAS and
+            // FG_KEY_PASSWORD (see FREDDYS-GAMES.md). Without them the build falls back to the debug key, which is
+            // fine to test but must never be the key of a release you update later.
+            val keystorePath = System.getenv("FG_KEYSTORE")
+            if (keystorePath != null) {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("FG_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("FG_KEY_ALIAS")
+                keyPassword = System.getenv("FG_KEY_PASSWORD")
+            } else {
+                storeFile = file("$rootDir/debug.keystore")
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
         }
     }
 
@@ -96,12 +107,12 @@ android {
             isMinifyEnabled = true
             signingConfig = signingConfigs["release"]
             proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
-            resValue("string", "lemuroid_name", "Lemuroid")
+            resValue("string", "lemuroid_name", "Freddy’s Games")
         }
         getByName("debug") {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
-            resValue("string", "lemuroid_name", "LemuroiDebug")
+            resValue("string", "lemuroid_name", "Freddy’s Games Debug")
         }
     }
 

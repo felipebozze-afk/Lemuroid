@@ -103,6 +103,15 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
             coresSelectionPreferences.addCoresSelectionPreferences(it)
         }
 
+        findPreference<androidx.preference.Preference>("pref_key_about_credits")?.setOnPreferenceClickListener {
+            androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle(R.string.settings_title_about)
+                .setMessage(getString(R.string.about_credits_body, getString(R.string.about_source_url)))
+                .setPositiveButton(R.string.about_ok, null)
+                .show()
+            true
+        }
+
         getBiosInfoPreferenceScreen()?.let {
             biosPreferences.addBiosPreferences(it)
         }

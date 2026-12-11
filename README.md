@@ -1,3 +1,5 @@
+> **Freddy’s Games** is a modified version of [Lemuroid](https://github.com/Swordfish90/Lemuroid) by Swordfish90, licensed under the GNU GPL v3. See `FREDDYS-GAMES.md`.
+
 # Lemuroid
 
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"

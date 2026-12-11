@@ -86,6 +86,12 @@
             app:summary="@string/settings_description_display_bios_info"
             app:iconSpaceReserved="false"/>
 
+        <Preference
+            android:key="pref_key_about_credits"
+            android:title="@string/settings_title_about"
+            android:summary="@string/settings_description_about"
+            app:iconSpaceReserved="false"/>
+
         <PreferenceScreen
             android:key="@string/pref_key_advanced_settings"
             android:title="@string/settings_title_advanced_settings"

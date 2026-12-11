@@ -1,10 +1,15 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
 import android.net.Uri
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -69,6 +74,26 @@ private fun MiscSettings(
     isSaveSyncSupported: Boolean,
     navController: NavController,
 ) {
+    var showAbout by remember { mutableStateOf(false) }
+    if (showAbout) {
+        AlertDialog(
+            onDismissRequest = { showAbout = false },
+            title = { Text(text = stringResource(id = R.string.settings_title_about)) },
+            text = {
+                Text(
+                    text = stringResource(
+                        id = R.string.about_credits_body,
+                        stringResource(id = R.string.about_source_url),
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showAbout = false }) {
+                    Text(text = stringResource(id = R.string.about_ok))
+                }
+            },
+        )
+    }
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_misc)) },
     ) {
@@ -102,6 +127,11 @@ private fun MiscSettings(
                 Text(text = stringResource(id = R.string.settings_description_advanced_settings))
             },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
+        )
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_about)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_about)) },
+            onClick = { showAbout = true },
         )
     }
 }
